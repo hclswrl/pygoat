@@ -1,5 +1,6 @@
 from flask import Flask, render_template, request, redirect, url_for, make_response, flash
 import hashlib
+import secrets
 import json
 from datetime import datetime, timedelta
 import base64
@@ -83,7 +84,7 @@ def reset_password():
     for username, user_data in users.items():
         if user_data['email'] == email:
             # Vulnerable: Predictable token generation
-            token = hashlib.md5(f"{email}:{datetime.now()}".encode()).hexdigest()
+            token = secrets.token_urlsafe(32)
             password_reset_tokens[token] = username
             
             # In a real application, this would send an email
